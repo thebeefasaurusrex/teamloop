@@ -42,3 +42,8 @@ Portable checks do not validate fresh provider compatibility, subscription entit
 The release allowlist controls the shipped files. Runtime state and operator settings stay private. The local model roster is historical and operational evidence, never a default public leaderboard or employer endorsement.
 
 Later explicit activation: policy 1.13.0 pins Sonnet 5.5 High and Opus 5.5 High locally, enables the selected Opus design profile and keeps 6.1 lead. See the dated activation addendum for the command and verification boundaries.
+# December 2, 2026: Hydrogen Medium CLI compatibility
+
+The exact `gemini-4-hydrogen-medium` identifier selects Medium effort. The adapter omits a redundant `--effort` flag for this identifier and rejects conflicting requested effort rather than changing it silently. Other model identifiers retain their existing argument handling. Gemini remains disabled in the example provider configuration until an operator explicitly configures and verifies the personal subscription route.
+
+This is a text-adapter compatibility correction. It does not qualify native video, transfer historical Flash results to Hydrogen, enable paid overflow, or authorize a fallback. Keep exact runtime identity checks, strict operational-tool denial, personal account verification and telemetry/credits-off gates. A retired model identifier must be requalified or explicitly replaced; do not infer recovery merely because another model completes.

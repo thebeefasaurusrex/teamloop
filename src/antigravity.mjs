@@ -248,7 +248,12 @@ export async function geminiInvocation(
   const logFile = path.join(runDir, 'antigravity.log');
   const printTimeoutSeconds = Math.max(25, Math.floor((timeoutMs - 5000) / 1000));
   const schemaArgs = schema ? ['--json-schema', JSON.stringify(schema)] : [];
-  const effortArgs = effort === 'default' ? [] : ['--effort', effort];
+  // This exact model ID already selects Medium; its CLI rejects a second effort flag.
+  const pinnedMedium = model === 'gemini-4-hydrogen-medium';
+  if (pinnedMedium && !['default', 'medium'].includes(effort)) {
+    throw Error('Hydrogen Medium requires default or medium effort');
+  }
+  const effortArgs = effort === 'default' || pinnedMedium ? [] : ['--effort', effort];
   return {
     command: config.antigravity,
     args: [

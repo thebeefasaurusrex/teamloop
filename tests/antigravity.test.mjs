@@ -90,6 +90,41 @@ test('reviewer installs at the documented global agent location and verifies exa
   await assert.rejects(ensureGeminiAgent(config, { USERPROFILE: home }, true), /did not verify/);
   assert.equal(await fs.readFile(files[0], 'utf8'), 'Existing user agent');
 });
+test('Hydrogen pins Medium without forwarding a duplicate effort flag', async () => {
+  const config = { antigravity: 'agy', antigravityHome: 'C:/Users/example/.gemini/antigravity-cli' };
+  for (const effort of ['default', 'medium']) {
+    const call = await geminiInvocation(
+      config,
+      'C:/run',
+      'gemini-4-hydrogen-medium',
+      'synthetic',
+      { USERPROFILE: 'C:/Users/example' },
+      'team-loop-reviewer',
+      180000,
+      null,
+      effort,
+    );
+    assert.equal(call.args[call.args.indexOf('--model') + 1], 'gemini-4-hydrogen-medium');
+    assert.equal(call.args.includes('--effort'), false);
+  }
+  for (const effort of ['low', 'high', 'xhigh']) {
+    await assert.rejects(
+      geminiInvocation(
+        config,
+        'C:/run',
+        'gemini-4-hydrogen-medium',
+        'synthetic',
+        { USERPROFILE: 'C:/Users/example' },
+        'team-loop-reviewer',
+        180000,
+        null,
+        effort,
+      ),
+      /requires default or medium effort/,
+    );
+  }
+});
+
 test('artifact invocation selects and guards the dedicated designer agent', async () => {
   const config = { antigravity: 'agy', antigravityHome: 'C:/Users/example/.gemini/antigravity-cli' };
   const schema = { type: 'object', properties: { packetHash: { const: 'abc' } } };
